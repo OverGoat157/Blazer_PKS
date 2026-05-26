@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  # ===== ASP.NET Core API сервер =====
+  blazorserver:
+    build:
+      context: ./BlazorServer
+      dockerfile: Dockerfile
+    container_name: blazor-server
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Data Source=/data/products.db
+    volumes:
+      - db-data:/data
+    restart: unless-stopped
+
+  # ===== Blazor WebAssembly клиент (Nginx) =====
+  blazorclient:
+    build:
+      context: ./BlazorClient
+      dockerfile: Dockerfile
+    container_name: blazor-client
+    ports:
+      - "8080:80"
+    depends_on:
+      - blazorserver
+    restart: unless-stopped
+
+volumes:
+  db-data:

@@ -1,0 +1,30 @@
+@inherits LayoutComponentBase
+@using BlazorClient.Services
+@inject ThemeService Theme
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4 d-flex justify-content-end align-items-center">
+            <small class="text-muted">Магазин товаров &mdash; Blazor WebAssembly</small>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Theme.InitAsync();
+            StateHasChanged();
+        }
+    }
+}

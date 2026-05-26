@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"d:\\\\VS\\\\c#\\\\Blazor\" -Recurse -Depth 3 | Where-Object { !$_.FullName.Contains\\('\\\\obj\\\\'\\) -and !$_.FullName.Contains\\('\\\\bin\\\\'\\) -and !$_.FullName.Contains\\('\\\\.git'\\) } | Select-Object FullName | Format-Table -AutoSize)",
+      "PowerShell(dotnet --version)",
+      "PowerShell(Get-ChildItem \"d:\\\\VS\\\\c#\\\\Blazor\\\\BlazorClient\" -Recurse | Where-Object { !$_.FullName.Contains\\('\\\\obj\\\\'\\) -and !$_.FullName.Contains\\('\\\\bin\\\\'\\) } | Select-Object FullName)",
+      "PowerShell(New-Item -ItemType Directory -Path \"d:\\\\VS\\\\c#\\\\Blazor\\\\BlazorClient\\\\Models\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"d:\\\\VS\\\\c#\\\\Blazor\\\\BlazorClient\\\\Services\" -Force)"
+    ]
+  }
+}

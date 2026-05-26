@@ -1,0 +1,62 @@
+@using BlazorClient.Services
+@inject ThemeService Theme
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">
+            <i class="bi bi-shop me-1"></i> BlazorShop
+        </a>
+        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+    <nav class="nav flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <i class="bi bi-house-door-fill me-1"></i> Главная
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="products">
+                <i class="bi bi-box-seam me-1"></i> Товары
+            </NavLink>
+        </div>
+    </nav>
+
+    <div class="px-3 py-3 border-top mt-auto">
+        <button class="btn btn-outline-light btn-sm w-100" @onclick="ToggleTheme">
+            @if (Theme.IsDark)
+            {
+                <i class="bi bi-sun-fill me-1"></i>
+                <span>Светлая тема</span>
+            }
+            else
+            {
+                <i class="bi bi-moon-fill me-1"></i>
+                <span>Тёмная тема</span>
+            }
+        </button>
+    </div>
+</div>
+
+@code {
+    private bool collapseNavMenu = true;
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
+
+    private async Task ToggleTheme() => await Theme.ToggleAsync();
+
+    protected override void OnInitialized()
+    {
+        Theme.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        Theme.OnChange -= StateHasChanged;
+    }
+}

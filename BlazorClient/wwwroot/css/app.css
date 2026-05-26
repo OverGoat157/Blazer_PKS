@@ -1,0 +1,299 @@
+/* ===== CSS-переменные: светлая тема ===== */
+:root, [data-theme="light"] {
+    --bg-color: #f8f9fa;
+    --surface-color: #ffffff;
+    --text-color: #212529;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --sidebar-bg: #343a40;
+    --toprow-bg: #ffffff;
+    --toprow-border: #d4d4d4;
+    --table-header-bg: #343a40;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== CSS-переменные: тёмная тема ===== */
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --text-muted: #9e9e9e;
+    --border-color: #333333;
+    --sidebar-bg: #1a1a2e;
+    --toprow-bg: #1e1e1e;
+    --toprow-border: #333333;
+    --table-header-bg: #2c2c2c;
+    --shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* ===== Общие стили ===== */
+html, body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+}
+
+/* ===== Макет ===== */
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar {
+    background-color: var(--sidebar-bg);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 250px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    margin-left: 250px;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+.top-row {
+    background-color: var(--toprow-bg);
+    border-bottom: 1px solid var(--toprow-border);
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.content {
+    padding: 1.5rem;
+}
+
+/* ===== Тёмная тема: Bootstrap overrides ===== */
+[data-theme="dark"] .table {
+    --bs-table-color: var(--text-color);
+    --bs-table-bg: var(--surface-color);
+    --bs-table-border-color: var(--border-color);
+    --bs-table-hover-bg: rgba(255,255,255,0.05);
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #2a2a2a;
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: #2a2a2a;
+    color: var(--text-color);
+    border-color: #6ea8fe;
+    box-shadow: 0 0 0 0.25rem rgba(110,168,254,0.25);
+}
+
+[data-theme="dark"] .alert-info {
+    background-color: #1c3a4a;
+    color: #9ecfee;
+    border-color: #204c62;
+}
+
+[data-theme="dark"] .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* ===== Навигация ===== */
+.top-row.navbar {
+    background-color: var(--sidebar-bg) !important;
+}
+
+.nav-scrollable {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem 0;
+}
+
+.nav-item {
+    margin-bottom: 2px;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.75) !important;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== Кастомные модальные окна ===== */
+.modal-backdrop-custom {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+}
+
+.modal-dialog-custom {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1050;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.modal-sm-custom {
+    max-width: 420px;
+}
+
+.modal-content {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 1.25rem;
+}
+
+.modal-body {
+    padding: 1.25rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.25rem;
+}
+
+/* ===== Таблица ===== */
+.table {
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.table-responsive {
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+/* ===== Форма ===== */
+.form-label {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* ===== Утилиты ===== */
+a, .btn-link {
+    color: #0d6efd;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid red;
+}
+
+.validation-message {
+    color: #dc3545;
+    font-size: 0.85em;
+    margin-top: 0.25rem;
+}
+
+/* ===== Blazor error UI ===== */
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0,0,0,0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+/* ===== Loading spinner ===== */
+.loading-progress {
+    position: absolute;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    inset: 20vh 0 auto 0;
+    margin: 0 auto;
+}
+
+.loading-progress circle {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 0.6rem;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+}
+
+.loading-progress circle:last-child {
+    stroke: #1b6ec2;
+    stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+    transition: stroke-dasharray 0.05s ease-in-out;
+}
+
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+}
+
+.loading-progress-text:after {
+    content: var(--blazor-load-percentage-text, "Loading");
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    main {
+        margin-left: 0;
+    }
+}

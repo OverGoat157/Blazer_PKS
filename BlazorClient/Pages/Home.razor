@@ -1,0 +1,45 @@
+@page "/"
+
+<PageTitle>BlazorShop — Главная</PageTitle>
+
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold mb-3">
+        <i class="bi bi-shop me-2"></i>BlazorShop
+    </h1>
+    <p class="lead text-muted mb-4">
+        Система управления товарами интернет-магазина на базе Blazor WebAssembly
+    </p>
+    <a href="/products" class="btn btn-primary btn-lg px-5">
+        <i class="bi bi-box-seam me-2"></i>Перейти к товарам
+    </a>
+</div>
+
+<div class="row g-4 mt-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-plus-circle display-4 text-primary mb-3 d-block"></i>
+                <h5 class="card-title">Добавление</h5>
+                <p class="card-text text-muted">Быстрое добавление новых товаров с указанием цены, количества и категории</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-pencil-square display-4 text-warning mb-3 d-block"></i>
+                <h5 class="card-title">Редактирование</h5>
+                <p class="card-text text-muted">Изменение параметров существующих товаров в удобном модальном окне</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-trash display-4 text-danger mb-3 d-block"></i>
+                <h5 class="card-title">Удаление</h5>
+                <p class="card-text text-muted">Безопасное удаление товаров с запросом подтверждения действия</p>
+            </div>
+        </div>
+    </div>
+</div>
